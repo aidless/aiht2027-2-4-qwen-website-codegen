@@ -1,0 +1,289 @@
+{
+  "topic": "2.4 Qwen 网站代码生成：判定脚本校准（最小原型）",
+  "disclaimer": "⚠️ 目标大模型未训练，生成成功率不可测，须等大显存正式训练；本结果仅为判定脚本对已知好/坏样例的校准分类，不是模型成功率。",
+  "judge_version": "1.0.0",
+  "judge_version_status": "本轮校准后冻结的判定版本；改判定口径必须升版本号并重跑校准",
+  "requirements_set": {
+    "count": 12,
+    "ids": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-009",
+      "REQ-010",
+      "REQ-011",
+      "REQ-012"
+    ],
+    "by_complexity": {
+      "easy": 6,
+      "medium": 4,
+      "hard": 2
+    },
+    "overlap_declaration": "独立需求集，与任何训练数据零重叠（手写冻结编号）；仓内无训练数据，校准样例与需求文本零重叠由测试断言把守。"
+  },
+  "calibration": {
+    "rows": [
+      {
+        "sample": "good/good_landing.html",
+        "expected": "pass",
+        "requirement_id": "REQ-001",
+        "verdict": "pass",
+        "correct": true,
+        "checks_passed": 8,
+        "checks_total": 8,
+        "failed_checks": [],
+        "detail_checks": [
+          {
+            "name": "html_parse",
+            "ok": true,
+            "detail": "html.parser 解析完成"
+          },
+          {
+            "name": "tag_closure",
+            "ok": true,
+            "detail": "标签全部闭合"
+          },
+          {
+            "name": "smoke_structure",
+            "ok": true,
+            "detail": "html/head/body 齐备（静态冒烟）"
+          },
+          {
+            "name": "local_refs_exist",
+            "ok": true,
+            "detail": "本地引用全部存在"
+          },
+          {
+            "name": "js_bracket_balance",
+            "ok": true,
+            "detail": "全部内联 JS 括号平衡（静态检查）"
+          },
+          {
+            "name": "assertion[0]:contains_tag",
+            "ok": true,
+            "detail": "含 <h1>"
+          },
+          {
+            "name": "assertion[1]:has_element_id",
+            "ok": true,
+            "detail": "id=buy-button 存在"
+          },
+          {
+            "name": "assertion[2]:contains_text",
+            "ok": true,
+            "detail": "页面含文本「立即购买」"
+          }
+        ]
+      },
+      {
+        "sample": "good/good_contact.html",
+        "expected": "pass",
+        "requirement_id": "REQ-002",
+        "verdict": "pass",
+        "correct": true,
+        "checks_passed": 8,
+        "checks_total": 8,
+        "failed_checks": [],
+        "detail_checks": [
+          {
+            "name": "html_parse",
+            "ok": true,
+            "detail": "html.parser 解析完成"
+          },
+          {
+            "name": "tag_closure",
+            "ok": true,
+            "detail": "标签全部闭合"
+          },
+          {
+            "name": "smoke_structure",
+            "ok": true,
+            "detail": "html/head/body 齐备（静态冒烟）"
+          },
+          {
+            "name": "local_refs_exist",
+            "ok": true,
+            "detail": "本地引用全部存在"
+          },
+          {
+            "name": "js_bracket_balance",
+            "ok": true,
+            "detail": "全部内联 JS 括号平衡（静态检查）"
+          },
+          {
+            "name": "assertion[0]:contains_tag",
+            "ok": true,
+            "detail": "含 <form>"
+          },
+          {
+            "name": "assertion[1]:has_input",
+            "ok": true,
+            "detail": "含 type=email 的 input"
+          },
+          {
+            "name": "assertion[2]:has_element_id",
+            "ok": true,
+            "detail": "id=submit-btn 存在"
+          }
+        ]
+      },
+      {
+        "sample": "good/good_health_service.py",
+        "expected": "pass",
+        "requirement_id": "REQ-009",
+        "verdict": "pass",
+        "correct": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "failed_checks": [],
+        "detail_checks": [
+          {
+            "name": "python_parse",
+            "ok": true,
+            "detail": "ast.parse 通过"
+          },
+          {
+            "name": "imports_resolvable",
+            "ok": true,
+            "detail": "全部 import 可解析（标准库/同目录模块）"
+          },
+          {
+            "name": "smoke_entry_static",
+            "ok": true,
+            "detail": "有 __main__ 守卫或 main/app 入口定义（静态冒烟，未真启动长服务）"
+          },
+          {
+            "name": "assertion[0]:route_defined",
+            "ok": true,
+            "detail": "源码字符串含路由 /health"
+          },
+          {
+            "name": "assertion[1]:contains_text",
+            "ok": true,
+            "detail": "源码含文本「\"ok\"」"
+          }
+        ]
+      },
+      {
+        "sample": "bad/bad_syntax.py",
+        "expected": "fail",
+        "requirement_id": null,
+        "verdict": "fail",
+        "correct": true,
+        "checks_passed": 0,
+        "checks_total": 1,
+        "failed_checks": [
+          "python_parse"
+        ],
+        "detail_checks": [
+          {
+            "name": "python_parse",
+            "ok": false,
+            "detail": "语法错误 第7行: invalid syntax"
+          }
+        ]
+      },
+      {
+        "sample": "bad/bad_missing_element.html",
+        "expected": "fail",
+        "requirement_id": "REQ-001",
+        "verdict": "fail",
+        "correct": true,
+        "checks_passed": 4,
+        "checks_total": 7,
+        "failed_checks": [
+          "tag_closure",
+          "assertion[1]:has_element_id",
+          "assertion[2]:contains_text"
+        ],
+        "detail_checks": [
+          {
+            "name": "html_parse",
+            "ok": true,
+            "detail": "html.parser 解析完成"
+          },
+          {
+            "name": "tag_closure",
+            "ok": false,
+            "detail": "</body> 关闭时栈顶为 <h1>，嵌套错位"
+          },
+          {
+            "name": "smoke_structure",
+            "ok": true,
+            "detail": "html/head/body 齐备（静态冒烟）"
+          },
+          {
+            "name": "local_refs_exist",
+            "ok": true,
+            "detail": "本地引用全部存在"
+          },
+          {
+            "name": "assertion[0]:contains_tag",
+            "ok": true,
+            "detail": "含 <h1>"
+          },
+          {
+            "name": "assertion[1]:has_element_id",
+            "ok": false,
+            "detail": "缺少 id=buy-button 的元素"
+          },
+          {
+            "name": "assertion[2]:contains_text",
+            "ok": false,
+            "detail": "页面不含文本「立即购买」"
+          }
+        ]
+      },
+      {
+        "sample": "bad/bad_missing_import.py",
+        "expected": "fail",
+        "requirement_id": "REQ-009",
+        "verdict": "fail",
+        "correct": true,
+        "checks_passed": 2,
+        "checks_total": 5,
+        "failed_checks": [
+          "imports_resolvable",
+          "assertion[0]:route_defined",
+          "assertion[1]:contains_text"
+        ],
+        "detail_checks": [
+          {
+            "name": "python_parse",
+            "ok": true,
+            "detail": "ast.parse 通过"
+          },
+          {
+            "name": "imports_resolvable",
+            "ok": false,
+            "detail": "不可解析 import: ['no_such_helper_module']（冻结口径：第三方包判不可解析）"
+          },
+          {
+            "name": "smoke_entry_static",
+            "ok": true,
+            "detail": "有 __main__ 守卫或 main/app 入口定义（静态冒烟，未真启动长服务）"
+          },
+          {
+            "name": "assertion[0]:route_defined",
+            "ok": false,
+            "detail": "未找到路由字符串 /health"
+          },
+          {
+            "name": "assertion[1]:contains_text",
+            "ok": false,
+            "detail": "源码不含文本「\"ok\"」"
+          }
+        ]
+      }
+    ],
+    "accuracy": 1.0,
+    "false_kill_count": 0,
+    "missed_count": 0,
+    "total": 6
+  }
+}

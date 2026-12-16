@@ -67,3 +67,12 @@
 - 判据硬门：判定脚本对已知好/坏样例分类正确率达开工前冻结阈值后才冻结；目标模型成功率必须等大显存正式训练后测，小模型冒烟不外推。
 - 当前阻塞/下一步：大显存算力未确认；Qwen/Qwen4-35B-A3B 官方存在（多模态 MoE、33 分片）已核验，但是否为课题指定变体（基座/指令版）存疑待 Mentor。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/systems-hardware-cluster.md §2.5`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次二）
+
+- 范围：管线先行的最小原型落地（仅 Python 标准库）。⚠️ 目标大模型（Qwen4-35B-A3B 量级）未训练，**生成成功率不可测，须等大显存正式训练**；本轮数字只是判定脚本对已知好/坏样例的校准分类，不是模型成功率。
+- 新增 `data/requirements_fixture.jsonl`：12 条独立需求（REQ-001~REQ-012 编号冻结，easy 5 / medium 4 / hard 3 分层，HTML 与 Python 服务两类，与训练数据零重叠声明在 `results/demo.json` 登记，仓内以无重叠断言测试把守）。
+- 新增 `src/judge.py`（判定版本冻结为 `1.0.0`）：语法解析（HTML 实解析/Python ast/JS 括号平衡静态检查如实标注）、本地依赖引用存在性、启动冒烟（HTML 结构、Python 入口静态检查，不真启动长服务）、按需求关键断言；结果结构化 pass/fail + 逐项理由。冻结口径：Python 导入只认标准库+同目录模块，第三方包判不可解析；远程引用不判存在性。
+- 新增校准样例 `fixtures/calibration/`（好 3 / 坏 3：语法错、缺关键元素+未闭合、缺失导入）与 `scripts/run_demo.py`；测试 12/12 通过（好过、坏检出、本地引用缺失检出、需求集无重叠、确定性）。
+- 校准实测（`results/demo.json`，两跑 sha256 一致 `18ba2e6c…`）：6/6 分类正确，误杀 0、漏检 0，准确率 1.000（此为判定脚本校准口径，非模型成功率）；坏样例被检出的失败项分别为 `python_parse`、`tag_closure`+两条断言、`imports_resolvable`+两条断言。判定版本 `1.0.0` 已写入结果，改口径须升版本并重跑校准。
+- 复跑命令：`python3 -m unittest discover -s tests -v`（OK）与 `python3 scripts/run_demo.py`。未做 git commit/push。正式成功率评测仍待大显存算力确认。

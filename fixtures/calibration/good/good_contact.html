@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>联系我们</title>
+</head>
+<body>
+<h1>联系我们</h1>
+<form id="contact-form">
+<label>姓名 <input type="text" name="name"></label>
+<label>邮箱 <input type="email" name="email"></label>
+<button id="submit-btn" type="submit">提交</button>
+</form>
+<p id="confirm-msg"></p>
+<script>
+document.getElementById("contact-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("confirm-msg").textContent = "已收到您的留言";
+});
+</script>
+</body>
+</html>
